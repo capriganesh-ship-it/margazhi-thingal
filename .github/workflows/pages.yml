@@ -1,0 +1,52 @@
+name: Deploy public Margazhi app
+
+on:
+  push:
+    branches:
+      - public-clean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out public branch
+        uses: actions/checkout@v4
+
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          cp app/index-public.html _site/index.html
+          cp app/styles.css _site/styles.css
+          cp app/app.js _site/app.js
+          mkdir -p _site/data _site/docs
+          cp data/programmes.public.js _site/data/programmes.public.js
+          cp docs/data-coverage.md _site/docs/data-coverage.md
+          sed -i \
+            -e 's#../data/programmes.public.js#data/programmes.public.js#' \
+            -e 's#../docs/data-coverage.md#docs/data-coverage.md#' \
+            _site/index.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

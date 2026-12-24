@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "policy": "Explicit aliases only; uncertain identities remain separate.",
+  "entries": [
+    {
+      "alias": "t m krishna",
+      "canonical": "T. M. Krishna"
+    },
+    {
+      "alias": "sangita kalanidhi t m krishna",
+      "canonical": "T. M. Krishna"
+    },
+    {
+      "alias": "umayalpuram k sivaraman",
+      "canonical": "Umayalpuram K. Sivaraman"
+    },
+    {
+      "alias": "sangita kalanidhi umayalpuram k sivaraman",
+      "canonical": "Umayalpuram K. Sivaraman"
+    },
+    {
+      "alias": "b vittal rangan",
+      "canonical": "B. Vittal Rangan"
+    },
+    {
+      "alias": "b vittel rangan",
+      "canonical": "B. Vittal Rangan"
+    },
+    {
+      "alias": "patri satishkumar",
+      "canonical": "Patri Satishkumar"
+    },
+    {
+      "alias": "praveen sparsh",
+      "canonical": "Praveen Sparsh"
+    },
+    {
+      "alias": "anirudh athreya",
+      "canonical": "Anirudh Athreya"
+    },
+    {
+      "alias": "v anirudh athreya",
+      "canonical": "Anirudh Athreya"
+    },
+    {
+      "alias": "b sivaraman",
+      "canonical": "B. Sivaraman"
+    },
+    {
+      "alias": "trichy b harikumar",
+      "canonical": "Trichy B. Harikumar"
+    },
+    {
+      "alias": "sanjay subramanian",
+      "canonical": "Sanjay Subramanian"
+    },
+    {
+      "alias": "sanjay subrahmanyan",
+      "canonical": "Sanjay Subrahmanyan"
+    },
+    {
+      "alias": "kruthi bhat",
+      "canonical": "Kruthi Bhat"
+    },
+    {
+      "alias": "dr jayanthi kumaresh",
+      "canonical": "Jayanthi Kumaresh"
+    },
+    {
+      "alias": "jayanthi kumaresh",
+      "canonical": "Jayanthi Kumaresh"
+    },
+    {
+      "alias": "akkarai s subhalakshmi",
+      "canonical": "Akkarai S. Subhalakshmi"
+    },
+    {
+      "alias": "s subhalakshmi",
+      "canonical": "S. Subhalakshmi"
+    },
+    {
+      "alias": "n guruprasad",
+      "canonical": "N. Guruprasad"
+    },
+    {
+      "alias": "dr s karthick",
+      "canonical": "Dr. S. Karthick"
+    },
+    {
+      "alias": "s karthick",
+      "canonical": "S. Karthick"
+    },
+    {
+      "alias": "k v gopalakrishnan",
+      "canonical": "K. V. Gopalakrishnan"
+    },
+    {
+      "alias": "k v gopalakrishnan ",
+      "canonical": "K. V. Gopalakrishnan"
+    },
+    {
+      "alias": "thiruvarur bhaktavatsalam",
+      "canonical": "Thiruvarur Bhaktavatsalam"
+    },
+    {
+      "alias": "thiruvaarur bakthavathsalam",
+      "canonical": "Thiruvaarur Bakthavathsalam"
+    },
+    {
+      "alias": "trichy s krishnaswamy",
+      "canonical": "Trichy S. Krishnaswamy"
+    },
+    {
+      "alias": "chandrasekara sharma",
+      "canonical": "Chandrasekhara Sharma"
+    },
+    {
+      "alias": "chandrasekhara sharma",
+      "canonical": "Chandrasekhara Sharma"
+    },
+    {
+      "alias": "ananta r krishnan",
+      "canonical": "Anantha R. Krishnan"
+    },
+    {
+      "alias": "anantha r krishnan",
+      "canonical": "Anantha R. Krishnan"
+    },
+    {
+      "alias": "shertalai r ananthakrishnan",
+      "canonical": "Shertalai R. Ananthakrishnan"
+    },
+    {
+      "alias": "s sunil kumar",
+      "canonical": "S. Sunil Kumar"
+    },
+    {
+      "alias": "sumesh s narayanan",
+      "canonical": "Sumesh S. Narayanan"
+    },
+    {
+      "alias": "sumesh narayanan",
+      "canonical": "Sumesh Narayanan"
+    }
+  ]
+}

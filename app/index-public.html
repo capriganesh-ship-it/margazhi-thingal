@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A calm, searchable Chennai Margazhi programme explorer.">
+  <title>Margazhi Thingal · Programme Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Margazhi Thingal home"><span class="brand-mark" aria-hidden="true">ம</span><span>Margazhi Thingal</span></a>
+      <div class="header-meta"><span>Chennai Margazhi 2026–27</span><span class="header-status">Public build</span></div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Programme explorer · 23 December 2026 to 2 January 2027</p>
+        <h1>A working calendar for Margazhi.</h1>
+        <p class="lede">Music, dance and lec-dems across Chennai, arranged for choosing rather than merely browsing.</p>
+      </div>
+      <aside class="hero-note"><strong>Published schedule</strong><span>270 programmes · 23 Dec–2 Jan</span></aside>
+    </section>
+
+    <section class="summary-grid" aria-label="Schedule summary">
+      <div class="summary-card"><strong id="summaryTotal">—</strong><span>Programmes</span></div>
+      <div class="summary-card"><strong id="summaryFree">—</strong><span>Marked free</span></div>
+      <div class="summary-card"><strong id="summaryTicketed">—</strong><span>Ticketed</span></div>
+      <div class="summary-card"><strong id="summarySabhas">—</strong><span>Sabhas / organisers</span></div>
+    </section>
+
+    <nav class="tabs" aria-label="Programme views">
+      <button class="tab active" data-view="explore" type="button">Schedule</button>
+      <button class="tab" data-view="recommendations" type="button">For you <span class="tab-count" id="recommendationCount">0</span></button>
+      <button class="tab" data-view="favourites" type="button">Saved <span class="tab-count" id="favouriteCount">0</span></button>
+      <div class="toolbar">
+        <button class="button outline small" id="preferencesButton" type="button">Set preferences</button>
+        <button class="button outline small" id="exportButton" type="button">Export favourites</button>
+        <button class="button outline small" id="importButton" type="button">Import favourites</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
+    </nav>
+    <p class="helper">Saved programmes and preferences stay in this browser. Export a backup when you want to keep a copy.</p>
+
+    <section class="panel filter-panel" aria-labelledby="filterTitle">
+      <div class="filter-heading">
+        <div><h2 id="filterTitle">Find a programme</h2><p>Narrow the calendar by date, venue, artist or accompanist.</p></div>
+        <button class="button outline small" id="filterToggle" type="button" aria-expanded="true">Hide filters</button>
+      </div>
+      <div id="filterBody">
+        <div class="filter-grid">
+          <div class="field"><label for="dateFilter">Date · select one or more</label><select id="dateFilter" multiple size="3"></select></div>
+          <div class="field"><label for="dayPartFilter">Day part · select one or more</label><select id="dayPartFilter" multiple size="3"></select></div>
+          <div class="field"><label for="sabhaFilter">Sabha · select one or more</label><select id="sabhaFilter" multiple size="3"></select></div>
+          <div class="field"><label for="categoryFilter">Programme type · select one or more</label><select id="categoryFilter" multiple size="3"></select></div>
+          <div class="field"><label for="entryFilter">Entry · select one or more</label><select id="entryFilter" multiple size="3"><option value="Free">Free</option><option value="Ticketed">Paid / ticketed</option><option value="Unclear">Not stated</option></select></div>
+          <div class="field"><label for="leadFilter">Lead artist · select one or more</label><select id="leadFilter" multiple size="3"></select></div>
+          <div class="field"><label for="violinFilter">Violin · select one or more</label><select id="violinFilter" multiple size="3"></select></div>
+          <div class="field"><label for="mridangamFilter">Mridangam · select one or more</label><select id="mridangamFilter" multiple size="3"></select></div>
+          <div class="field"><label for="secondaryFilter">Other accompanist · select one or more</label><select id="secondaryFilter" multiple size="3"></select></div>
+          <div class="field"><label for="globalSearch">Search all details</label><input id="globalSearch" placeholder="Artist, venue, title or sabha"></div>
+        </div>
+        <div class="filter-footer"><span id="resultCount" class="result-count" aria-live="polite"></span><button class="button" id="clearFilters" type="button">Clear filters</button></div>
+        <div id="activeFilters" class="active-filters" aria-label="Active filters"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="resultsTitle">
+      <div class="results-heading"><div><h2 id="resultsTitle">The schedule</h2><p id="resultsSubtitle">The complete published calendar.</p></div><div class="view-toggle" aria-label="Result view"><button id="cardViewButton" class="active" type="button">Cards</button><button id="tableViewButton" type="button">Table</button></div></div>
+      <div id="recommendationBanner" class="recommendation-banner" hidden><h2>A list for you</h2><p id="recommendationSummary"></p></div>
+      <div id="cardResults" class="cards"></div>
+      <div id="tableResults" class="table-wrap" hidden><table><thead><tr><th>Favourite</th><th>Date</th><th>Time</th><th>Day part</th><th>Sabha</th><th>Venue</th><th>Programme</th><th>Lead artist</th><th>Violin</th><th>Mridangam</th><th>Other</th><th>Entry</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+      <div id="emptyState" class="empty" hidden>No programmes match these filters.</div>
+      <p class="source-note">This public build contains only official and partially verified records. The full working schedule remains available only in the local build. See the <a href="../docs/data-coverage.md" target="_blank" rel="noreferrer">coverage and gaps report</a>.</p>
+    </section>
+    <footer class="footer">Margazhi Thingal · public application build · No sign-in required.</footer>
+  </main>
+
+  <div id="dialogBackdrop" class="dialog-backdrop" hidden>
+    <section id="preferencesDialog" class="dialog preferences-dialog" role="dialog" aria-modal="true" aria-labelledby="preferencesTitle" hidden>
+      <div class="dialog-header"><div><p class="preference-kicker">A little guidance</p><h2 id="preferencesTitle">What would you like to hear?</h2><p>Pick a few names or leave a category blank. Nothing here is permanent.</p></div><button class="dialog-close" data-close-dialog type="button" aria-label="Close preferences">×</button></div>
+      <form id="preferencesForm">
+        <div class="preference-steps" role="tablist" aria-label="Preference categories">
+          <button class="preference-step active" type="button" role="tab" aria-selected="true" data-preference-step="lead"><b>01</b><span><strong>Artists</strong><small>Who is performing?</small></span></button>
+          <button class="preference-step" type="button" role="tab" aria-selected="false" data-preference-step="violin"><b>02</b><span><strong>Violin</strong><small>Choose your sound</small></span></button>
+          <button class="preference-step" type="button" role="tab" aria-selected="false" data-preference-step="accompanist"><b>03</b><span><strong>Ensemble</strong><small>Who plays with them?</small></span></button>
+          <button class="preference-step" type="button" role="tab" aria-selected="false" data-preference-step="context"><b>04</b><span><strong>When &amp; what</strong><small>Set the mood</small></span></button>
+        </div>
+        <section class="preference-panel active" data-preference-panel="lead" aria-labelledby="leadPreferenceTitle"><div class="preference-section-heading"><div><span class="preference-role">Lead artist</span><h3 id="leadPreferenceTitle">Who do you want to hear?</h3><p>Start with one name or choose a few favourites.</p></div><span id="leadPreferenceCount" class="selection-count">0 selected</span></div><input id="leadSearch" class="preference-search" type="search" placeholder="Search lead artists"><div id="leadPreferences" class="preference-options preference-scroll"></div></section>
+        <section class="preference-panel" data-preference-panel="violin" aria-labelledby="violinPreferenceTitle"><div class="preference-section-heading"><div><span class="preference-role">Violin</span><h3 id="violinPreferenceTitle">Choose violinists</h3><p>We will look for these names in the violin role.</p></div><span id="violinPreferenceCount" class="selection-count">0 selected</span></div><input id="violinSearch" class="preference-search" type="search" placeholder="Search violinists"><div id="violinPreferences" class="preference-options preference-scroll"></div></section>
+        <section class="preference-panel" data-preference-panel="accompanist" aria-labelledby="accompanistPreferenceTitle"><div class="preference-section-heading"><div><span class="preference-role">Accompanists</span><h3 id="accompanistPreferenceTitle">Choose your accompanists</h3><p>Includes mridangam, ghatam, kanjira, morsing and other listed roles.</p></div><span id="accompanistPreferenceCount" class="selection-count">0 selected</span></div><input id="accompanistSearch" class="preference-search" type="search" placeholder="Search accompanists"><div id="accompanistPreferences" class="preference-options preference-scroll"></div></section>
+        <section class="preference-panel" data-preference-panel="context" aria-labelledby="contextPreferenceTitle"><div class="preference-section-heading"><div><span class="preference-role">Listening context</span><h3 id="contextPreferenceTitle">What kind of programme?</h3><p>Optional details to make the list feel more like your day.</p></div></div><div class="preference-columns"><div><p class="preference-label">Programme types</p><div id="categoryPreferences" class="preference-options"></div></div><div><p class="preference-label">Day parts</p><div id="dayPartPreferences" class="preference-options"></div></div></div></section>
+        <div class="preference-summary" id="preferenceSummary">No choices yet. You can still browse the full schedule.</div>
+        <div class="dialog-actions"><button class="button" data-close-dialog type="button">Cancel</button><button class="button primary" type="submit">Show me the list</button></div>
+      </form>
+    </section>
+    <section id="detailsDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="detailsTitle" hidden></section>
+  </div>
+
+  <script src="../data/programmes.public.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

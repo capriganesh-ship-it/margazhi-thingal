@@ -1,0 +1,11 @@
+# Personal local schedule and local-only application entry point.
+# These files may contain aggregator-derived records and must never be committed.
+/local-data/
+/app/index.html
+/data/programmes.json
+/data/programmes.js
+/data/programmes.merged.json
+/data/programmes.merged.js
+
+# Local extraction/build outputs
+/local-tools/
