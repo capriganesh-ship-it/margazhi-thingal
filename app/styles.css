@@ -8,12 +8,14 @@
   --ink-tertiary: #76858d;
   --border: #d7e0df;
   --border-strong: #afc0c1;
-  --action: #31586b;
-  --action-hover: #274858;
+  --action: #45545a;
+  --action-hover: #334148;
   --brass: #8a5d56;
   --brass-soft: #f2e8e5;
   --success: #55705a;
   --success-soft: #e8f0e7;
+  --recommend: #61766d;
+  --recommend-soft: #eaf0ec;
   --warning: #8a633d;
   --warning-soft: #f5ebdd;
   --danger: #984d46;
@@ -124,14 +126,14 @@ h1 { max-width: 800px; margin-bottom: 14px; font-family: Georgia, "Times New Rom
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .event-card { display: flex; flex-direction: column; min-width: 0; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-subtle); transition: transform var(--motion-standard) var(--ease-out), box-shadow var(--motion-standard) var(--ease-out); }
 .event-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-floating); }
-.event-card.recommended { border-left: 4px solid var(--brass); background: linear-gradient(90deg, var(--brass-soft), var(--surface) 58%); }
+.event-card.recommended { border-left: 4px solid var(--recommend); background: linear-gradient(90deg, var(--recommend-soft), var(--surface) 58%); }
 .event-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .event-date { color: var(--ink-secondary); font-size: 13px; font-weight: 700; }
 .event-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .badge { display: inline-flex; align-items: center; min-height: 27px; padding: 0 9px; border-radius: var(--radius-pill); color: var(--ink-secondary); background: var(--surface-subtle); font-size: 11px; font-weight: 750; }
 .badge.free { color: var(--success); background: var(--success-soft); }
 .badge.ticketed { color: var(--action); background: #e9eef2; }
-.badge.recommended { color: #725525; background: var(--brass-soft); }
+.badge.recommended { color: var(--recommend); background: var(--recommend-soft); }
 .badge.related { color: var(--action); background: #e9eff1; }
 .badge.warning { color: var(--warning); background: var(--warning-soft); }
 .favourite { width: 42px; height: 42px; flex: 0 0 auto; padding: 0; border: 1px solid var(--border); border-radius: 50%; color: var(--ink-secondary); background: var(--surface); font-size: 20px; transition: all var(--motion-fast) var(--ease-out); }
@@ -141,7 +143,7 @@ h1 { max-width: 800px; margin-bottom: 14px; font-family: Georgia, "Times New Rom
 .event-meta { display: grid; gap: 7px; color: var(--ink-secondary); font-size: 14px; }
 .event-meta strong { color: var(--ink); font-weight: 650; }
 .event-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; }
-.reason { color: #725525; font-size: 12px; font-weight: 650; }
+.reason { color: var(--recommend); font-size: 12px; font-weight: 650; }
 .muted { color: var(--ink-tertiary); }
 .link { border: 0; color: var(--action); background: transparent; font-size: 13px; font-weight: 700; text-decoration: none; }
 .link:hover { text-decoration: underline; }
@@ -156,7 +158,7 @@ tbody tr:hover { background: #faf9f4; }
 .table-sub { color: var(--ink-secondary); font-size: 12px; }
 .day-part { display: inline-flex; min-height: 27px; align-items: center; padding: 0 9px; border-radius: var(--radius-pill); color: var(--action); background: #e9eff1; font-size: 11px; font-weight: 750; }
 .source-note { margin-top: 18px; color: var(--ink-tertiary); font-size: 12px; }
-.recommendation-banner { margin-bottom: 20px; padding: 20px 22px; border: 1px solid #ddc68f; border-left: 4px solid var(--brass); border-radius: var(--radius-lg); color: #725525; background: var(--brass-soft); }
+.recommendation-banner { margin-bottom: 20px; padding: 20px 22px; border: 1px solid #c7d7ce; border-left: 4px solid var(--recommend); border-radius: var(--radius-lg); color: var(--ink-secondary); background: var(--recommend-soft); }
 .recommendation-banner h2 { margin-bottom: 4px; color: var(--ink); font-size: 20px; }
 .recommendation-banner p { margin: 0; font-size: 14px; }
 .dialog-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgb(24 35 51 / .42); }
@@ -267,7 +269,7 @@ h1 { max-width: none; white-space: nowrap; font-size: clamp(36px, 4.3vw, 54px); 
 .event-card { position: relative; overflow: hidden; padding: 17px 18px 15px; border-radius: 14px; box-shadow: 0 1px 2px rgb(23 36 45 / .04); }
 .event-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--border); }
 .event-card:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgb(23 36 45 / .09); }
-.event-card.recommended::before { background: var(--brass); }
+.event-card.recommended::before { background: var(--recommend); }
 .event-head { margin-bottom: 14px; }
 .event-date { color: var(--action); font-size: 12px; letter-spacing: .01em; }
 .event-tags { margin-top: 7px; }
@@ -277,13 +279,13 @@ h1 { max-width: none; white-space: nowrap; font-size: clamp(36px, 4.3vw, 54px); 
 .event-type { margin-bottom: 13px; font-size: 13px; }
 .event-meta { gap: 6px; font-size: 13px; }
 .event-foot { margin-top: 15px; padding-top: 12px; }
-.reason { color: var(--brass); font-size: 11px; }
+.reason { color: var(--recommend); font-size: 11px; }
 .empty { display: grid; justify-items: center; gap: 8px; min-height: 250px; padding: 42px 24px; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 1px 2px rgb(23 36 45 / .03); }
 .empty strong { font-size: 20px; letter-spacing: -.02em; }
 .empty p { max-width: 430px; margin: 0 0 8px; color: var(--ink-secondary); font-size: 14px; }
 .empty-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: 50%; color: var(--brass); background: var(--brass-soft); font-size: 24px; }
 .preference-empty-icon { color: var(--action); background: #e6eff2; }
-.recommendation-banner { border-color: #d8c4c0; border-left-color: var(--brass); color: var(--ink-secondary); background: var(--brass-soft); }
+.recommendation-banner { border-color: #c7d7ce; border-left-color: var(--recommend); color: var(--ink-secondary); background: var(--recommend-soft); }
 
 .preferences-dialog { width: min(780px, 100%); padding: 28px; }
 .preferences-dialog .dialog-header { margin-bottom: 22px; }
