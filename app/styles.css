@@ -43,8 +43,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.02em; }
 .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--brass); border-radius: 50%; color: var(--brass); font-family: Georgia, serif; font-size: 20px; }
 .header-meta { display: flex; align-items: center; gap: 14px; color: var(--ink-secondary); font-size: 13px; }
-.header-status { display: inline-flex; align-items: center; gap: 7px; }
-.header-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
 .shell { width: min(1440px, calc(100% - 64px)); margin: 0 auto; }
 main { padding: 48px 0 72px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; margin-bottom: 32px; }
