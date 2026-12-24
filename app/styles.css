@@ -258,8 +258,9 @@ main { padding-top: 28px; }
 .hero { gap: 24px; margin-bottom: 20px; }
 h1 { max-width: none; white-space: nowrap; font-size: clamp(36px, 4.3vw, 54px); }
 .lede { max-width: 620px; font-size: 16px; }
-.hero-source-note { margin: 12px 0 0; color: var(--ink-tertiary); font-size: 12px; }
-.hero-source-note a { color: var(--action); font-weight: 700; }
+.hero-source-note { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 10px; margin: 13px 0 0; padding: 8px 11px; border: 1px solid var(--border); border-radius: var(--radius-pill); color: var(--ink-secondary); background: var(--surface); font-size: 11px; }
+.source-status-label { color: var(--action); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.source-status-divider { width: 1px; height: 14px; flex: 0 0 auto; background: var(--border-strong); }
 .hero-note { max-width: 230px; padding: 13px 15px; border-left-width: 2px; font-size: 12px; }
 .hero-note strong { margin-bottom: 2px; }
 .summary-grid { gap: 10px; margin-bottom: 20px; }
@@ -398,6 +399,7 @@ h1 { max-width: none; white-space: nowrap; font-size: clamp(36px, 4.3vw, 54px); 
   .eyebrow { margin-bottom: 8px; font-size: 10px; letter-spacing: .1em; }
   h1 { max-width: none; overflow: visible; font-size: 24px; line-height: 1.08; white-space: nowrap; }
   .lede { max-width: 34rem; font-size: 14px; line-height: 1.4; }
+  .hero-source-note { width: 100%; flex-wrap: wrap; gap: 6px 9px; border-radius: 10px; line-height: 1.35; }
   .hero-note { display: inline-flex; gap: 8px; align-items: baseline; max-width: 100%; margin-top: 8px; font-size: 11px; }
   .hero-note strong { margin: 0; }
   .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
