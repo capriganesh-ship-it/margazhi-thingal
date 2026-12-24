@@ -255,9 +255,10 @@ tbody tr:hover { background: #faf9f4; }
 
 /* 2026 refinement: compact browsing shell, quieter clay accent and more editorial cards. */
 main { padding-top: 28px; }
-.hero { gap: 24px; margin-bottom: 20px; }
+.hero { display: block; margin-bottom: 20px; }
 h1 { max-width: none; white-space: nowrap; font-size: clamp(36px, 4.3vw, 54px); }
-.lede { max-width: none; font-size: 16px; white-space: nowrap; }
+.lede { max-width: none; font-size: 16px; }
+@media (min-width: 821px) { .lede { white-space: nowrap; } }
 .hero-source-note { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 10px; margin: 13px 0 0; padding: 8px 11px; border: 1px solid var(--border); border-radius: var(--radius-pill); color: var(--ink-secondary); background: var(--surface); font-size: 11px; }
 .source-status-label { color: var(--action); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .source-status-divider { width: 1px; height: 14px; flex: 0 0 auto; background: var(--border-strong); }
