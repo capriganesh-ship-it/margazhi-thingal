@@ -40,6 +40,7 @@
       <button class="tab" data-view="recommendations" type="button">For you <span class="tab-count" id="recommendationCount">0</span></button>
       <button class="tab" data-view="favourites" type="button">Saved <span class="tab-count" id="favouriteCount">0</span></button>
       <div class="toolbar">
+        <button class="button outline small filter-strip-button" id="filterStripButton" type="button" aria-expanded="false"><span class="filter-icon" aria-hidden="true"></span>Filters</button>
         <button class="button outline small" id="preferencesButton" type="button">Set preferences</button>
         <button class="button outline small" id="exportButton" type="button">Export favourites</button>
         <button class="button outline small" id="importButton" type="button">Import favourites</button>
@@ -50,12 +51,12 @@
 
     <section aria-labelledby="resultsTitle">
       <div class="results-heading"><div><h2 id="resultsTitle">The schedule</h2><p id="resultsSubtitle">The complete published calendar.</p></div><div class="view-toggle" aria-label="Result view"><button id="cardViewButton" class="active" type="button">Cards</button><button id="tableViewButton" type="button">Table</button></div></div>
-      <section class="panel filter-panel" aria-labelledby="filterTitle">
+      <section id="filterPanel" class="panel filter-panel" aria-labelledby="filterTitle" hidden>
         <div class="filter-heading">
           <div><h2 id="filterTitle">Find a programme</h2><p>Narrow the calendar by date, venue, artist or accompanist.</p></div>
-          <button class="button outline small" id="filterToggle" type="button" aria-expanded="false">Show filters</button>
+          <button class="button outline small" id="filterToggle" type="button" aria-expanded="true">Close filters</button>
         </div>
-        <div id="filterBody" hidden>
+        <div id="filterBody">
           <div class="filter-grid">
             <div class="field"><label for="dateFilter">Date · select one or more</label><select id="dateFilter" multiple size="3"></select></div>
             <div class="field"><label for="dayPartFilter">Day part · select one or more</label><select id="dayPartFilter" multiple size="3"></select></div>

@@ -19,7 +19,7 @@
     cardResults: $('cardResults'), tableResults: $('tableResults'), tableBody: $('tableBody'), emptyState: $('emptyState'),
     resultsTitle: $('resultsTitle'), resultsSubtitle: $('resultsSubtitle'), resultCount: $('resultCount'), activeFilters: $('activeFilters'),
     recommendationBanner: $('recommendationBanner'), recommendationSummary: $('recommendationSummary'), recommendationCount: $('recommendationCount'),
-    favouriteCount: $('favouriteCount'), filterBody: $('filterBody'), filterToggle: $('filterToggle'), dialogBackdrop: $('dialogBackdrop'),
+    favouriteCount: $('favouriteCount'), filterPanel: $('filterPanel'), filterBody: $('filterBody'), filterToggle: $('filterToggle'), filterStripButton: $('filterStripButton'), dialogBackdrop: $('dialogBackdrop'),
     preferencesDialog: $('preferencesDialog'), detailsDialog: $('detailsDialog'), preferencesForm: $('preferencesForm'),
     leadSearch: $('leadSearch'), violinSearch: $('violinSearch'), accompanistSearch: $('accompanistSearch'), leadPreferences: $('leadPreferences'),
     violinPreferences: $('violinPreferences'), accompanistPreferences: $('accompanistPreferences'), categoryPreferences: $('categoryPreferences'),
@@ -424,7 +424,16 @@
   $('cardViewButton').addEventListener('click', () => setResultMode('cards'));
   $('tableViewButton').addEventListener('click', () => setResultMode('table'));
   $('clearFilters').addEventListener('click', () => { Object.keys(state.filters).forEach((key) => { state.filters[key] = Array.isArray(state.filters[key]) ? [] : ''; if (fieldMap[key].multiple) { [...fieldMap[key].options].forEach((option) => { option.selected = false; }); fieldMap[key].dispatchEvent(new Event('change', { bubbles: true })); } else fieldMap[key].value = ''; }); render(); });
-  $('filterToggle').addEventListener('click', () => { const open = els.filterBody.hidden; els.filterBody.hidden = !open; els.filterToggle.textContent = open ? 'Hide filters' : 'Show filters'; els.filterToggle.setAttribute('aria-expanded', String(open)); });
+  function setFilterVisibility(open) {
+    els.filterPanel.hidden = !open;
+    els.filterBody.hidden = !open;
+    els.filterToggle.textContent = open ? 'Close filters' : 'Show filters';
+    els.filterToggle.setAttribute('aria-expanded', String(open));
+    els.filterStripButton.setAttribute('aria-expanded', String(open));
+    els.filterStripButton.classList.toggle('active', open);
+  }
+  els.filterStripButton.addEventListener('click', () => setFilterVisibility(els.filterPanel.hidden));
+  els.filterToggle.addEventListener('click', () => setFilterVisibility(false));
   $('preferencesButton').addEventListener('click', () => { renderPreferenceOptions(); openDialog('preferences'); });
   document.querySelectorAll('[data-preference-step]').forEach((button) => button.addEventListener('click', () => setPreferenceStep(button.dataset.preferenceStep)));
   $('preferencesForm').addEventListener('submit', (event) => { event.preventDefault(); savePreferences(event.currentTarget); });

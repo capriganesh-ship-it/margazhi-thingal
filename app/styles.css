@@ -63,6 +63,12 @@ h1 { max-width: 800px; margin-bottom: 14px; font-family: Georgia, "Times New Rom
 .tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; min-height: 20px; margin-left: 5px; padding: 0 6px; border-radius: var(--radius-pill); color: inherit; background: rgb(255 255 255 / .18); font-size: 11px; }
 .tab:not(.active) .tab-count { background: var(--surface-subtle); }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.filter-strip-button { display: inline-flex; align-items: center; gap: 7px; }
+.filter-strip-button.active { color: #fff; border-color: var(--action); background: var(--action); }
+.filter-icon { position: relative; display: inline-block; width: 13px; height: 13px; }
+.filter-icon::before, .filter-icon::after { content: ""; position: absolute; left: 0; width: 13px; height: 1.5px; background: currentColor; }
+.filter-icon::before { top: 3px; box-shadow: 0 4px 0 currentColor, 0 8px 0 currentColor; }
+.filter-icon::after { top: 2px; width: 3px; height: 3px; border: 1px solid currentColor; border-radius: 50%; background: var(--surface); box-shadow: 5px 4px 0 -1px var(--surface), 5px 4px 0 0 currentColor, 9px 8px 0 -1px var(--surface), 9px 8px 0 0 currentColor; }
 .button { min-height: 42px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--radius-md); color: var(--action); background: transparent; font-weight: 650; transition: all var(--motion-fast) var(--ease-out); }
 .button:hover { background: var(--surface-subtle); }
 .button.primary { color: #fff; background: var(--action); box-shadow: var(--shadow-subtle); }
