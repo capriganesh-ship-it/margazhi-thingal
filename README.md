@@ -6,17 +6,14 @@ A mobile-friendly Chennai Margazhi programme explorer with filters, favourites a
 
 The local application is now available at [`app/index.html`](app/index.html). It is a standalone, dependency-free app with the design system, responsive cards/table views, filters, details, favourites, import/export and preference-driven recommendations.
 
-The current prototype is available in [`prototype/chennai_margazhi_2026_27_explorer.html`](prototype/chennai_margazhi_2026_27_explorer.html). It contains the earlier local explorer and is retained for UI reference. Its embedded schedule data is not yet approved as the public launch dataset.
-
 The public dataset will be independently compiled from official sabha and organizer sources. Third-party aggregators may be used for discovery and cross-checking, but not as the bulk source for republication.
 
 ## Repository structure
 
 - `docs/requirements.md` — product requirements and legal/data-source safeguards.
 - `data/sources.csv` — source and verification register.
-- `data/programmes.json` — extracted local programme dataset in JSON form.
-- `data/programmes.js` — browser-readable local copy used so the app works when opened directly as a file.
-- `app/index.html` — standalone local application.
+- `data/programmes.public.json` — public official-source programme dataset in JSON form.
+- `data/programmes.public.js` — browser-readable public copy used by the application.
 - `app/styles.css` — application design-system implementation.
 - `app/app.js` — filters, details, favourites, preferences and recommendations.
 - `prototype/` — current standalone HTML prototype.
@@ -31,7 +28,7 @@ The intended public deployment is Cloudflare Pages or Workers Static Assets. The
 
 ## Development
 
-The repository now has two deliberate builds. `app/index-public.html` loads the official-only dataset from `data/programmes.public.js` and is safe to commit or deploy. The local build is `app/index.html`; it loads `local-data/programmes.local.js`, which is ignored by Git and contains the full personal working schedule, including aggregator-derived records. See `docs/local-data.md` for the separation rules.
+`app/index-public.html` loads the official-source dataset from `data/programmes.public.js` and is the only application build in this public branch. The fuller personal working schedule remains local and is not present here. See `docs/local-data.md` for the separation rules.
 
 ## Public Git branch
 
