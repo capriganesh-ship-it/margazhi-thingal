@@ -26,18 +26,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Prepare site
-        run: |
-          mkdir -p _site
-          cp app/index-public.html _site/index.html
-          cp app/styles.css _site/styles.css
-          cp app/app.js _site/app.js
-          mkdir -p _site/data _site/docs
-          cp data/programmes.public.js _site/data/programmes.public.js
-          cp docs/data-coverage.md _site/docs/data-coverage.md
-          sed -i \
-            -e 's#../data/programmes.public.js#data/programmes.public.js#' \
-            -e 's#../docs/data-coverage.md#docs/data-coverage.md#' \
-            _site/index.html
+        run: node scripts/build_public_site.js
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
