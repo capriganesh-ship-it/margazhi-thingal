@@ -71,7 +71,9 @@ h1 { max-width: 800px; margin-bottom: 14px; font-family: Georgia, "Times New Rom
 .button.small { min-height: 36px; padding: 0 11px; font-size: 13px; }
 .helper { margin: 0 0 20px; color: var(--ink-tertiary); font-size: 12px; }
 .panel { padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-subtle); }
-.filter-panel { margin-bottom: 20px; }
+.filter-panel { margin: 0 0 20px; padding: 15px 18px; }
+.filter-panel .filter-heading { margin-bottom: 0; }
+#filterBody:not([hidden]) { margin-top: 18px; }
 .filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .filter-heading h2 { margin: 0; font-size: 18px; }
 .filter-heading p { margin: 4px 0 0; color: var(--ink-secondary); font-size: 13px; }

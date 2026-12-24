@@ -48,31 +48,30 @@
     </nav>
     <p class="helper">Saved programmes and preferences stay in this browser. Export a backup when you want to keep a copy.</p>
 
-    <section class="panel filter-panel" aria-labelledby="filterTitle">
-      <div class="filter-heading">
-        <div><h2 id="filterTitle">Find a programme</h2><p>Narrow the calendar by date, venue, artist or accompanist.</p></div>
-        <button class="button outline small" id="filterToggle" type="button" aria-expanded="true">Hide filters</button>
-      </div>
-      <div id="filterBody">
-        <div class="filter-grid">
-          <div class="field"><label for="dateFilter">Date · select one or more</label><select id="dateFilter" multiple size="3"></select></div>
-          <div class="field"><label for="dayPartFilter">Day part · select one or more</label><select id="dayPartFilter" multiple size="3"></select></div>
-          <div class="field"><label for="sabhaFilter">Sabha · select one or more</label><select id="sabhaFilter" multiple size="3"></select></div>
-          <div class="field"><label for="categoryFilter">Programme type · select one or more</label><select id="categoryFilter" multiple size="3"></select></div>
-          <div class="field"><label for="entryFilter">Entry · select one or more</label><select id="entryFilter" multiple size="3"><option value="Free">Free</option><option value="Ticketed">Paid / ticketed</option><option value="Unclear">Not stated</option></select></div>
-          <div class="field"><label for="leadFilter">Lead artist · select one or more</label><select id="leadFilter" multiple size="3"></select></div>
-          <div class="field"><label for="violinFilter">Violin · select one or more</label><select id="violinFilter" multiple size="3"></select></div>
-          <div class="field"><label for="mridangamFilter">Mridangam · select one or more</label><select id="mridangamFilter" multiple size="3"></select></div>
-          <div class="field"><label for="secondaryFilter">Other accompanist · select one or more</label><select id="secondaryFilter" multiple size="3"></select></div>
-          <div class="field"><label for="globalSearch">Search all details</label><input id="globalSearch" placeholder="Artist, venue, title or sabha"></div>
-        </div>
-        <div class="filter-footer"><span id="resultCount" class="result-count" aria-live="polite"></span><button class="button" id="clearFilters" type="button">Clear filters</button></div>
-        <div id="activeFilters" class="active-filters" aria-label="Active filters"></div>
-      </div>
-    </section>
-
     <section aria-labelledby="resultsTitle">
       <div class="results-heading"><div><h2 id="resultsTitle">The schedule</h2><p id="resultsSubtitle">The complete published calendar.</p></div><div class="view-toggle" aria-label="Result view"><button id="cardViewButton" class="active" type="button">Cards</button><button id="tableViewButton" type="button">Table</button></div></div>
+      <section class="panel filter-panel" aria-labelledby="filterTitle">
+        <div class="filter-heading">
+          <div><h2 id="filterTitle">Find a programme</h2><p>Narrow the calendar by date, venue, artist or accompanist.</p></div>
+          <button class="button outline small" id="filterToggle" type="button" aria-expanded="false">Show filters</button>
+        </div>
+        <div id="filterBody" hidden>
+          <div class="filter-grid">
+            <div class="field"><label for="dateFilter">Date · select one or more</label><select id="dateFilter" multiple size="3"></select></div>
+            <div class="field"><label for="dayPartFilter">Day part · select one or more</label><select id="dayPartFilter" multiple size="3"></select></div>
+            <div class="field"><label for="sabhaFilter">Sabha · select one or more</label><select id="sabhaFilter" multiple size="3"></select></div>
+            <div class="field"><label for="categoryFilter">Programme type · select one or more</label><select id="categoryFilter" multiple size="3"></select></div>
+            <div class="field"><label for="entryFilter">Entry · select one or more</label><select id="entryFilter" multiple size="3"><option value="Free">Free</option><option value="Ticketed">Paid / ticketed</option><option value="Unclear">Not stated</option></select></div>
+            <div class="field"><label for="leadFilter">Lead artist · select one or more</label><select id="leadFilter" multiple size="3"></select></div>
+            <div class="field"><label for="violinFilter">Violin · select one or more</label><select id="violinFilter" multiple size="3"></select></div>
+            <div class="field"><label for="mridangamFilter">Mridangam · select one or more</label><select id="mridangamFilter" multiple size="3"></select></div>
+            <div class="field"><label for="secondaryFilter">Other accompanist · select one or more</label><select id="secondaryFilter" multiple size="3"></select></div>
+            <div class="field"><label for="globalSearch">Search all details</label><input id="globalSearch" placeholder="Artist, venue, title or sabha"></div>
+          </div>
+          <div class="filter-footer"><span id="resultCount" class="result-count" aria-live="polite"></span><button class="button" id="clearFilters" type="button">Clear filters</button></div>
+          <div id="activeFilters" class="active-filters" aria-label="Active filters"></div>
+        </div>
+      </section>
       <div id="recommendationBanner" class="recommendation-banner" hidden><h2>A list for you</h2><p id="recommendationSummary"></p></div>
       <div id="cardResults" class="cards"></div>
       <div id="tableResults" class="table-wrap" hidden><table><thead><tr><th>Favourite</th><th>Date</th><th>Time</th><th>Day part</th><th>Sabha</th><th>Venue</th><th>Programme</th><th>Lead artist</th><th>Violin</th><th>Mridangam</th><th>Other</th><th>Entry</th></tr></thead><tbody id="tableBody"></tbody></table></div>
